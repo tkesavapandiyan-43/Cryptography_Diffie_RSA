@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RSA Algorithm</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass">
+
+    {% if welcome %}
+    <div class="big-welcome">
+        Welcome to RSA Encryption 🔑
+    </div>
+    {% endif %}
+
+    <form method="POST" onsubmit="showLoading()">
+        <input type="number" name="p" placeholder="Prime p" required>
+        <input type="number" name="q" placeholder="Prime q" required>
+        <input type="number" name="message" placeholder="Message (Number)" required>
+        <button type="submit">Encrypt & Decrypt</button>
+    </form>
+
+    <div id="loading" class="loading" style="display:none;">
+        Generating Results...
+    </div>
+
+    {% if result %}
+    <div class="result">
+        {% if result %}
+<div class="result">
+
+<h3>Intermediate :Step-by-Step RSA Calculation</h3>
+
+<p><strong>Step 1:</strong> Given Primes</p>
+<p>p = {{ result.p }}</p>
+<p>q = {{ result.q }}</p>
+
+<hr>
+
+<p><strong>Step 2:</strong> Compute n</p>
+<p>n = p × q</p>
+<p>n = {{ result.p }} × {{ result.q }} = {{ result.n }}</p>
+
+<hr>
+
+<p><strong>Step 3:</strong> Compute φ(n)</p>
+<p>φ(n) = (p − 1)(q − 1)</p>
+<p>φ(n) = {{ result.phi }}</p>
+
+<hr>
+
+<p><strong>Step 4:</strong> Choose Public Key e</p>
+<p>e = {{ result.e }}</p>
+
+<hr>
+
+<p><strong>Step 5:</strong> Compute Private Key d</p>
+<p>d × e mod φ(n) = 1</p>
+<p>d = {{ result.d }}</p>
+
+<hr>
+
+<p><strong>Step 6:</strong> Encryption</p>
+<p>C = M<sup>e</sup> mod n</p>
+<p>C = {{ result.message }}<sup>{{ result.e }}</sup> mod {{ result.n }} = {{ result.cipher }}</p>
+
+<hr>
+
+<p><strong>Step 7:</strong> Decryption</p>
+<p>M = C<sup>d</sup> mod n</p>
+<p>M = {{ result.cipher }}<sup>{{ result.d }}</sup> mod {{ result.n }} = {{ result.decrypted }}</p>
+
+<hr>
+<h3>Final Encrypted Message={{result.cipher}}</h3>
+<h3>Final Decrypted Message = {{ result.decrypted }}</h3>
+
+</div>
+{% endif %}
+    </div>
+    {% endif %}
+
+    <a href="/" class="btn"><=Back to Home</a>
+
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+</script>
+
+</body>
+</html>

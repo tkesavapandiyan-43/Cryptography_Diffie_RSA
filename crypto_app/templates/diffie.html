@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diffie Hellman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass">
+
+    {% if welcome %}
+    <div class="big-welcome">
+        Welcome to Diffie-Hellman 🔐
+    </div>
+    {% endif %}
+
+    <form method="POST" onsubmit="showLoading()">
+        <input type="number" name="p" placeholder="Prime Number (p)" required>
+        <input type="number" name="g" placeholder="Primitive Root (g)" required>
+        <input type="number" name="a" placeholder="Private Key of A" required>
+        <input type="number" name="b" placeholder="Private Key of B" required>
+        <button type="submit">Generate Shared Key</button>
+    </form>
+
+    <div id="loading" class="loading" style="display:none;">
+        Generating Results...
+    </div>
+
+    {% if result %}
+    <div class="result">
+        {% if result %}
+<div class="result">
+
+<h3>📘 Step-by-Step Calculation</h3>
+
+<p><strong>Step 1:</strong> Public values selected</p>
+<p>Prime (p) = {{ result.p }}</p>
+<p>Primitive Root (g) = {{ result.g }}</p>
+
+<hr>
+
+<p><strong>Step 2:</strong> Private Keys</p>
+<p>Private Key A = {{ result.a }}</p>
+<p>Private Key B = {{ result.b }}</p>
+
+<hr>
+
+<p><strong>Step 3:</strong> Public Keys Computation</p>
+<p>A = g<sup>a</sup> mod p</p>
+<p>A = {{ result.g }}<sup>{{ result.a }}</sup> mod {{ result.p }} = {{ result.A }}</p>
+
+<p>B = g<sup>b</sup> mod p</p>
+<p>B = {{ result.g }}<sup>{{ result.b }}</sup> mod {{ result.p }} = {{ result.B }}</p>
+
+<hr>
+
+<p><strong>Step 4:</strong> Shared Secret Key</p>
+
+<p>Key₁ = B<sup>a</sup> mod p</p>
+<p>Key₁ = {{ result.B }}<sup>{{ result.a }}</sup> mod {{ result.p }} = {{ result.key1 }}</p>
+
+<p>Key₂ = A<sup>b</sup> mod p</p>
+<p>Key₂ = {{ result.A }}<sup>{{ result.b }}</sup> mod {{ result.p }} = {{ result.key2 }}</p>
+
+<hr>
+
+<h3>Final Shared Key = {{ result.key1 }}</h3>
+
+</div>
+{% endif %}
+    </div>
+    {% endif %}
+
+    <a href="/" class="btn">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+</script>
+
+</body>
+</html>
